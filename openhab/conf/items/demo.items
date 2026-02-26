@@ -1,0 +1,25 @@
+// IoT Demo Items for InfluxDB Persistence & Analytics
+// 5+ items with metadata for measurement structure and tags
+
+Group gSensors "IoT Sensors" { influxdb="sensors" [location="home", type="environment"] }
+
+// Temperature sensor (°C)
+Number:Temperature Temperature_Living "Living Room Temperature [%.1f °C]" (gSensors) { influxdb="temperature" [room="living", unit="celsius"] }
+
+// Humidity sensor (%)
+Number:Dimensionless Humidity_Living "Living Room Humidity [%.0f %%]" (gSensors) { influxdb="humidity" [room="living", unit="percent"] }
+
+// Pressure sensor (hPa)
+Number:Pressure Pressure_Home "Home Pressure [%.1f hPa]" (gSensors) { influxdb="pressure" [location="home", unit="hpa"] }
+
+// Light level (lux)
+Number:Illuminance Light_Office "Office Light [%.0f lx]" (gSensors) { influxdb="light" [room="office", unit="lux"] }
+
+// Motion sensor
+Switch Motion_Kitchen "Kitchen Motion" (gSensors) { influxdb="motion" [room="kitchen"] }
+
+// Power consumption (W) - derived metric
+Number:Power Power_Total "Total Power [%.0f W]" (gSensors) { influxdb="power" [circuit="main", unit="watt"] }
+
+// CO2 level (ppm) - optional sensor
+Number:Dimensionless CO2_Office "Office CO2 [%.0f ppm]" (gSensors) { influxdb="co2" [room="office", unit="ppm"] }

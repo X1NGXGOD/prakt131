@@ -1,0 +1,7 @@
+// Default persistence - mapdb for restore, influxdb for all
+Strategies {
+    default = everyChange
+}
+Items {
+    * : strategy = everyChange, restoreOnStartup
+}

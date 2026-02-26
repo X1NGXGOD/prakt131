@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB-OpenHAB
+    uid: influxdb-openhab
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    jsonData:
+      version: Flux
+      organization: openhab
+      defaultBucket: openhab
+      tlsSkipVerify: true
+    secureJsonData:
+      token: openhab-influxdb-secret-token-2024
+    isDefault: true
+    editable: false

@@ -1,0 +1,17 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.env
+*.log
+
+# OpenHAB runtime (generated)
+openhab/conf/things/*.thing
+openhab/userdata/

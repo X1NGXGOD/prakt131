@@ -1,0 +1,8 @@
+// InfluxDB Persistence - everyChange + every 15 min for rollups
+Strategies {
+    every15Min : "0 0/15 * * * ?"
+}
+
+Items {
+    gSensors* : strategy = everyChange, every15Min
+}

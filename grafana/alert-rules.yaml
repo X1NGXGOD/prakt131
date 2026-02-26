@@ -1,0 +1,24 @@
+# Grafana Alert Rules (configure in UI: Alerting -> Alert rules)
+# Or use provisioning - see grafana/provisioning/alerting/
+
+groups:
+  - name: openhab-iot-alerts
+    interval: 1m
+    rules:
+      - uid: temp_high
+        title: Temperature Too High
+        condition: A
+        data:
+          - refId: A
+            queryType: ''
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: influxdb-openhab
+            model:
+              query: 'from(bucket: "openhab") |> range(start: -5m) |> filter(fn: (r) => r._measurement == "temperature") |> filter(fn: (r) => r._field == "value") |> last()'
+        noDataState: NoData
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: Temperature exceeds 28°C
